@@ -26,7 +26,13 @@ export default defineConfig({
   projects: [
     {
       name: "chromium-desktop",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        // O menu desktop do portfólio só aparece a partir de 1300px;
+        // o viewport padrão do Desktop Chrome (1280px) mostra o
+        // hambúrguer e esconde a navegação.
+        viewport: { width: 1440, height: 900 },
+      },
     },
     {
       name: "chromium-mobile",
