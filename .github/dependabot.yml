@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Atualizações das actions fixadas por SHA e das dependências npm
+  # chegam como PR para revisão, nunca direto na main.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly

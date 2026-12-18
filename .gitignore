@@ -6,3 +6,9 @@ playwright/.cache/
 .env
 .env.*
 !.env.example
+# Estado de autenticação e capturas de rede nunca vão para o git:
+# carregam cookies, headers e corpos de requisição.
+.auth/
+**/storageState*.json
+**/auth.json
+*.har
