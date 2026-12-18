@@ -13,8 +13,11 @@ on:
         default: "https://carolbastos.dev.br"
         type: string
   schedule:
-    # 12:17 UTC = 08:17 em Manaus (UTC-4), todos os dias.
-    - cron: "17 12 * * *"
+    # Todo dia às 08:17 de Manaus. O timezone explícito evita a
+    # conta de conversão para UTC; o GitHub ainda pode atrasar ou
+    # descartar a execução em horário de carga alta.
+    - cron: "17 8 * * *"
+      timezone: "America/Manaus"
 
 permissions:
   contents: read
@@ -31,11 +34,16 @@ jobs:
     env:
       BASE_URL: ${{ inputs.base_url || 'https://carolbastos.dev.br' }}
     steps:
+      # Actions fixadas pelo SHA completo do commit (tag pode ser
+      # movida); o comentário guarda a versão e o Dependabot propõe
+      # as atualizações em PR.
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Configurar Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
           cache: npm
@@ -52,13 +60,14 @@ jobs:
       - name: Rodar smoke de produção
         run: npm run test:smoke
 
-      - name: Publicar relatório e evidências
+      # Só o relatório HTML sobe: num repositório público, qualquer
+      # pessoa logada no GitHub baixa o artefato. Trace, vídeo e
+      # test-results/ ficam fora porque gravam a rede inteira.
+      - name: Publicar relatório
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
           name: playwright-report
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 14
+          path: playwright-report/
+          retention-days: 7
           if-no-files-found: ignore
