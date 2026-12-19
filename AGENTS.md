@@ -11,8 +11,9 @@ skill correspondente antes de começar a tarefa.
 - Repositório público e caixa-preta: sem importação de código do
   portfólio. O contrato é URL pública, rotas e comportamento no
   navegador.
-- O smoke roda no GitHub Actions em push, PR, disparo manual e todo
-  dia às 08:17 de Manaus. Ele não bloqueia merge no portfólio.
+- O smoke roda no GitHub Actions em push, PR, disparo manual e uma
+  vez por semana, às segundas 08:17 de Manaus. Ele não bloqueia
+  merge no portfólio.
 
 ## Comandos
 
