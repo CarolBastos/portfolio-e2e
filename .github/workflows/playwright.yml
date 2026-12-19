@@ -13,10 +13,10 @@ on:
         default: "https://carolbastos.dev.br"
         type: string
   schedule:
-    # Todo dia às 08:17 de Manaus. O timezone explícito evita a
-    # conta de conversão para UTC; o GitHub ainda pode atrasar ou
-    # descartar a execução em horário de carga alta.
-    - cron: "17 8 * * *"
+    # Uma vez por semana, às segundas 08:17 de Manaus. O timezone
+    # explícito evita a conta de conversão para UTC; o GitHub ainda
+    # pode atrasar ou descartar a execução em horário de carga alta.
+    - cron: "17 8 * * 1"
       timezone: "America/Manaus"
 
 permissions:
